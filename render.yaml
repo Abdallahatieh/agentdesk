@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: agentdesk
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: AGENTDESK_PROVIDER
+        value: mock
