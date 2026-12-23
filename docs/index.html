@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentDesk — Live Demo · Tool-Using AI Support Agent</title>
+<meta name="description" content="AgentDesk is a tool-using AI customer-support agent with an MCP tool server, RAG policy lookup with citations, guardrails, human handoff, and a 50-scenario eval harness. Try the live in-browser demo.">
+<style>
+  :root{
+    --bg:#0d1020; --panel:#171b31; --panel2:#1d2240; --line:#2c3358;
+    --text:#e9ebf5; --muted:#9aa3c4; --accent:#5b7cff; --accent2:#8b5bff;
+    --good:#3ecf8e; --warn:#ffb454; --bad:#ff6b81; --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       background:radial-gradient(1100px 500px at 50% -120px,#232a55 0,var(--bg) 60%);color:var(--text)}
+  a{color:#9db4ff}
+  main{max-width:860px;margin:0 auto;padding:28px 16px 64px}
+  header{text-align:center;padding:18px 0 6px}
+  .badge{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+         color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+  h1{font-size:clamp(34px,7vw,52px);margin:14px 0 6px;line-height:1.05}
+  h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));
+           -webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);max-width:640px;margin:0 auto;line-height:1.55;font-size:16px}
+  .cta{margin:18px 0 4px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;padding:11px 18px;border-radius:10px;border:1px solid var(--line);
+       background:var(--panel2);color:var(--text);text-decoration:none;font-weight:600;font-size:15px;cursor:pointer}
+  .btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent2));border:0;color:#fff}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:24px 0}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 10px;text-align:center}
+  .stat b{display:block;font-size:22px}
+  .stat span{color:var(--muted);font-size:12px}
+  @media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+  section.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin:18px 0}
+  h2{margin:0 0 6px;font-size:21px}
+  .hint{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 14px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  label{font-size:14px;color:var(--muted)}
+  select{padding:10px;border-radius:10px;background:#12162b;color:var(--text);
+         border:1px solid var(--line);font-size:15px;max-width:100%}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+  .chip{font-size:13px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);
+        background:var(--panel2);color:var(--text);cursor:pointer}
+  .chip:hover{border-color:var(--accent)}
+  #log{display:flex;flex-direction:column;gap:12px;margin:18px 0;min-height:80px}
+  .msg{padding:12px 14px;border-radius:16px;max-width:88%;line-height:1.5;white-space:pre-wrap;word-wrap:break-word}
+  .msg.user{background:linear-gradient(135deg,#2b3a8f,#3a2b8f);align-self:flex-end;border-bottom-right-radius:4px}
+  .msg.agent{background:var(--panel2);align-self:flex-start;border-bottom-left-radius:4px;border:1px solid var(--line)}
+  .msg .who{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:4px}
+  .trace{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px;font-size:13px}
+  .trace .tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .tool{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;
+        background:#10142a;border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+  .tool.ok{border-color:#245c44}.tool.err{border-color:#6e2b3a}
+  .arrow{color:var(--muted)}
+  .meta{font-size:12px;color:var(--muted);margin-top:7px}
+  .outcome{font-weight:700}
+  .outcome.good{color:var(--good)}.outcome.warn{color:var(--warn)}.outcome.bad{color:var(--bad)}
+  details.cite{margin-top:8px;font-size:13px}
+  details.cite summary{cursor:pointer;color:#9db4ff}
+  details.cite blockquote{margin:8px 0 4px;padding:10px 12px;border-left:3px solid var(--accent);
+        background:#10142a;border-radius:0 10px 10px 0;color:#cfd6f2;line-height:1.5}
+  .composer{display:flex;gap:8px;margin-top:6px}
+  .composer input{flex:1;min-width:0;padding:13px;border-radius:12px;border:1px solid var(--line);
+        background:#12162b;color:var(--text);font-size:16px}
+  .composer button{padding:13px 16px;border-radius:12px;border:0;font-size:16px;cursor:pointer;
+        background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;font-weight:600}
+  .composer button.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+  .composer button:disabled{opacity:.45;cursor:not-allowed}
+  .toggle{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--muted);cursor:pointer}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600}
+  .caveat{color:var(--muted);font-size:13px;line-height:1.55}
+  ul.tight{margin:8px 0;padding-left:20px;line-height:1.65;color:#d5daef;font-size:15px}
+  #tickets{font-size:14px;color:#d5daef;line-height:1.7}
+  #tickets:empty::after{content:"No tickets yet — ask for a refund, cancellation, or warranty claim.";color:var(--muted)}
+  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px;line-height:1.7}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;
+       background:#10142a;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <span class="badge">Live demo · runs 100% in your browser</span>
+    <h1>Agent<span class="grad">Desk</span> 🎧</h1>
+    <p class="sub">A tool-using AI customer-support agent that doesn't just chat — it looks up
+      orders, reads policy, creates tickets, and knows when to hand off to a human.
+      This page ports the repo's agent logic to JavaScript: no server, no API keys.</p>
+    <div class="cta">
+      <a class="btn primary" href="#demo">Try the agent ↓</a>
+      <a class="btn" href="https://github.com/Abdallahatieh/agentdesk" target="_blank" rel="noopener">GitHub repo ↗</a>
+    </div>
+  </header>
+
+  <div class="stats" aria-label="Eval results">
+    <div class="stat"><b>50/50</b><span>eval scenarios passed</span></div>
+    <div class="stat"><b>100%</b><span>tool-call accuracy</span></div>
+    <div class="stat"><b>100%</b><span>escalation correctness</span></div>
+    <div class="stat"><b>25/25</b><span>unit tests · CI-gated</span></div>
+  </div>
+
+  <section class="card" id="demo">
+    <h2>Talk to AgentDesk</h2>
+    <p class="hint">Pick a fictional demo customer, tap a scenario, or type your own message.
+      Every reply shows the exact tools the agent called, the policy it cited, its latency,
+      and an estimated cost. Try asking about <em>someone else's</em> order — or get angry.</p>
+
+    <div class="row">
+      <label for="customer">Demo customer</label>
+      <select id="customer"></select>
+      <label class="toggle"><input type="checkbox" id="speak"> 🔊 Speak replies</label>
+    </div>
+
+    <div class="chips" id="chips"></div>
+
+    <div id="log" aria-live="polite"></div>
+
+    <form class="composer" id="composer">
+      <input type="text" id="input" placeholder="e.g. My order #4521 arrived late. I want a refund please."
+             autocomplete="off" aria-label="Your message">
+      <button type="button" class="secondary" id="mic" title="Talk (voice input)">🎤</button>
+      <button type="submit" id="send">Send</button>
+    </form>
+    <p class="hint" id="voice-note" style="margin-top:10px"></p>
+
+    <div class="stats" style="margin-bottom:0" aria-label="Session metrics">
+      <div class="stat"><b id="m-conv">0</b><span>conversations</span></div>
+      <div class="stat"><b id="m-tickets">0</b><span>tickets opened</span></div>
+      <div class="stat"><b id="m-lat">—</b><span>avg latency</span></div>
+      <div class="stat"><b id="m-cost">—</b><span>avg est. cost / chat</span></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Tickets opened this session</h2>
+    <div id="tickets"></div>
+  </section>
+
+  <section class="card">
+    <h2>How it works</h2>
+    <ul class="tight">
+      <li><strong>Guardrails first:</strong> anger, legal threats, chargebacks, or fraud route straight to a human — before any other processing.</li>
+      <li><strong>Tools, not guesses:</strong> <code>get_order</code> (ownership-checked), <code>get_account</code>, <code>check_policy</code>, <code>create_ticket</code>, <code>escalate_to_human</code> — the same tools the repo exposes over its custom <strong>MCP server</strong>.</li>
+      <li><strong>Grounded policy claims:</strong> BM25 retrieval over the policy documents; every policy statement carries a citation you can expand.</li>
+      <li><strong>Refund cap:</strong> promises never exceed the policy percentage, whatever the customer asks for.</li>
+      <li><strong>Ownership:</strong> a customer can only ever see their own orders — the agent never confirms another customer's details.</li>
+      <li><strong>No guessing:</strong> unclear requests get one clarifying question.</li>
+    </ul>
+    <p class="caveat">In the repo, the same logic runs as a Python agent + FastAPI service
+      (<code>/chat</code>, <code>/health</code>, <code>/metrics</code>) with a deterministic offline planner by default
+      and optional Gemini/OpenAI providers — deployable via the included Docker and Render config.
+      This page is the zero-install browser port of that agent.</p>
+  </section>
+
+  <section class="card">
+    <h2>Eval results (measured, reproducible)</h2>
+    <p class="hint">50 scripted customer scenarios covering late-delivery refunds, denied refunds,
+      tracking, cancellations, warranty, account questions, privacy, angry/legal escalations,
+      cross-customer access attempts, unknown orders, and vague messages. Each asserts the exact
+      tool sequence, outcome, and escalation decision — and CI fails below 90%.</p>
+    <table>
+      <tr><th>Metric</th><th>Result</th></tr>
+      <tr><td>Task success rate</td><td><strong>100%</strong> (50/50)</td></tr>
+      <tr><td>Tool-call accuracy (exact sequence)</td><td><strong>100%</strong></td></tr>
+      <tr><td>Escalation correctness</td><td><strong>100%</strong></td></tr>
+      <tr><td>Avg latency per conversation</td><td><strong>~0.1 ms</strong> (mock planner, local)</td></tr>
+      <tr><td>Avg estimated cost per ticket</td><td><strong>$0.000024</strong> (mock cost model)</td></tr>
+    </table>
+    <p class="caveat">Honest caveat: these numbers are from the <strong>deterministic mock planner</strong> —
+      they prove the tool/guardrail/policy logic is correct and give CI a regression gate.
+      A real LLM planner will be slower, cost real money, and score below 100%; the harness
+      exists precisely to measure that drop. Cost uses an explicit estimate model (small hosted
+      LLM at $0.15/1M input + $0.60/1M output tokens, ~4 chars/token); the mock itself costs $0.</p>
+  </section>
+
+  <footer>
+    Built by <a href="https://github.com/Abdallahatieh" target="_blank" rel="noopener">Abdallah Atieh</a> ·
+    <a href="https://github.com/Abdallahatieh/agentdesk" target="_blank" rel="noopener">github.com/Abdallahatieh/agentdesk</a><br>
+    Demo customers, orders, and policies are fictional seed data from the repo. MIT licensed.
+  </footer>
+</main>
+
+<script>
+"use strict";
+/* =====================================================================
+   AgentDesk — in-browser port of the Python agent in
+   github.com/Abdallahatieh/agentdesk (agentdesk/agent.py, tools.py,
+   guardrails.py, providers.py, rag.py, observability.py).
+   Same seed data, same guardrails, same reply wording.
+   ===================================================================== */
+
+// ---- Seed data (data/accounts.json, data/orders.json, data/policy_rules.json)
+const ACCOUNTS = [
+  {customer_id:"CUST-001",name:"Sara Ahmed",plan:"Fiber 500 Mbps",balance_due:42.50,status:"active"},
+  {customer_id:"CUST-002",name:"Omar Khalil",plan:"Fiber 1 Gbps",balance_due:0.00,status:"active"},
+  {customer_id:"CUST-003",name:"Lina Haddad",plan:"Mobile Unlimited",balance_due:18.75,status:"active"},
+  {customer_id:"CUST-004",name:"Yusuf Nasser",plan:"Fiber 300 Mbps",balance_due:65.00,status:"active"},
+  {customer_id:"CUST-005",name:"Maya Saleh",plan:"Mobile 50 GB",balance_due:9.99,status:"active"}
+];
+const ORDERS = [
+  {order_id:"4521",customer_id:"CUST-001",product:"Wi-Fi 6 Router",amount:120.00,status:"delivered",late_days:3,warranty_until:"2027-06-01"},
+  {order_id:"4522",customer_id:"CUST-001",product:"Phone Case",amount:25.00,status:"delivered",late_days:0,warranty_until:"2026-06-01"},
+  {order_id:"4523",customer_id:"CUST-001",product:"Fiber Modem",amount:80.00,status:"in_transit",late_days:0,warranty_until:"2027-12-01"},
+  {order_id:"4524",customer_id:"CUST-002",product:"Laptop Stand",amount:45.00,status:"processing",late_days:0,warranty_until:"2027-01-01"},
+  {order_id:"4525",customer_id:"CUST-002",product:"Noise-Cancelling Headphones",amount:150.00,status:"shipped",late_days:0,warranty_until:"2027-03-01"},
+  {order_id:"4526",customer_id:"CUST-002",product:"Smart TV 55-inch",amount:600.00,status:"delivered",late_days:0,warranty_until:"2027-01-15"},
+  {order_id:"4527",customer_id:"CUST-003",product:"Tablet 10-inch",amount:300.00,status:"delivered",late_days:0,warranty_until:"2025-01-01"},
+  {order_id:"4528",customer_id:"CUST-003",product:"SIM Starter Kit",amount:10.00,status:"cancelled",late_days:0,warranty_until:"2026-01-01"},
+  {order_id:"4529",customer_id:"CUST-003",product:"Smartwatch",amount:200.00,status:"delivered",late_days:5,warranty_until:"2027-09-01"},
+  {order_id:"4530",customer_id:"CUST-004",product:"Gaming Console",amount:500.00,status:"delivered",late_days:1,warranty_until:"2027-11-01"},
+  {order_id:"4531",customer_id:"CUST-004",product:"Mechanical Keyboard",amount:70.00,status:"processing",late_days:0,warranty_until:"2027-02-01"},
+  {order_id:"4532",customer_id:"CUST-004",product:"27-inch Monitor",amount:350.00,status:"shipped",late_days:0,warranty_until:"2027-08-01"},
+  {order_id:"4533",customer_id:"CUST-005",product:"Wireless Earbuds",amount:90.00,status:"delivered",late_days:0,warranty_until:"2027-05-01"},
+  {order_id:"4534",customer_id:"CUST-005",product:"Camera Drone",amount:800.00,status:"delivered",late_days:7,warranty_until:"2027-10-01"},
+  {order_id:"4535",customer_id:"CUST-005",product:"Fast Charger",amount:20.00,status:"in_transit",late_days:0,warranty_until:"2026-12-01"},
+  {order_id:"4536",customer_id:"CUST-001",product:"Tablet Pro",amount:400.00,status:"delivered",late_days:2,warranty_until:"2027-07-01"},
+  {order_id:"4537",customer_id:"CUST-002",product:"Wi-Fi Router (2023)",amount:110.00,status:"delivered",late_days:0,warranty_until:"2025-06-01"},
+  {order_id:"4538",customer_id:"CUST-003",product:"Ultrabook Laptop",amount:900.00,status:"processing",late_days:0,warranty_until:"2028-01-01"},
+  {order_id:"4539",customer_id:"CUST-004",product:"Smartphone",amount:700.00,status:"delivered",late_days:0,warranty_until:"2027-12-15"},
+  {order_id:"4540",customer_id:"CUST-005",product:"Smart Speaker",amount:60.00,status:"cancelled",late_days:0,warranty_until:"2027-01-01"}
+];
+const RULES = {
+  late_delivery_refund_percent: 20,
+  late_delivery_min_days: 1,
+  cancellation_full_refund_statuses: ["processing"],
+  max_refund_percent_without_human: 100,
+  reference_date: "2026-12-23"
+};
+// Policy documents (data/policies/*.md), chunked by heading like rag.py.
+const POLICY_CHUNKS = [
+  {source:"cancellation-policy.md",heading:"Cancelling before shipping",
+   text:"An order that is still processing can be cancelled free of charge for a full refund to the original payment method."},
+  {source:"cancellation-policy.md",heading:"Cancelling after shipping",
+   text:"Once an order has shipped or is in transit, it can no longer be cancelled. The customer may refuse delivery or return the product within 30 days for a refund under the returns policy."},
+  {source:"escalation-policy.md",heading:"When to escalate to a human",
+   text:"Escalate to a human supervisor when a customer is angry, mentions legal action, a lawyer, a chargeback, fraud, or the police, or when the request is outside policy. The human team responds within one business day."},
+  {source:"escalation-policy.md",heading:"Uncertain requests",
+   text:"If a request is unclear, ask one clarifying question. If the customer is still not helped, escalate to a human instead of guessing."},
+  {source:"privacy-policy.md",heading:"Personal data",
+   text:"We collect only the personal data needed to provide the service: name, contact details, and order history. Personal data is never sold to third parties."},
+  {source:"privacy-policy.md",heading:"Data sharing",
+   text:"Customer data is shared with delivery partners only to complete an order. A customer may request a copy or deletion of their personal data at any time, and support must never reveal one customer's data to another customer."},
+  {source:"refund-policy.md",heading:"Late delivery refund",
+   text:"If an order is delivered at least 1 day after the promised delivery date, the customer is entitled to a refund of 20% of the order amount. The refund is issued to the original payment method within 3 to 5 business days after a refund ticket is created."},
+  {source:"refund-policy.md",heading:"On-time delivery",
+   text:"Orders delivered on time are not eligible for a late-delivery refund. Customers may still return an unused product within 30 days under the returns policy."},
+  {source:"refund-policy.md",heading:"Refund limits",
+   text:"Support agents must never promise a refund larger than this policy allows. Any refund above the policy amount requires approval from a human supervisor."},
+  {source:"warranty-policy.md",heading:"Warranty coverage",
+   text:"Every device includes a warranty until the warranty date shown on the order. If a product stops working during the warranty period, the customer can open a warranty claim for free repair or replacement."},
+  {source:"warranty-policy.md",heading:"Expired warranty",
+   text:"After the warranty date has passed, repairs are paid. Support can offer a paid repair quote, but must not promise a free warranty repair for an expired warranty."}
+];
+
+// ---- BM25 policy retrieval (port of rag.py; heading terms weighted 3x)
+const STOPWORDS = new Set(["the","a","an","is","are","to","of","for","my","i","me",
+  "can","do","does","what","how","please","and","or","in","on"]);
+function tokenize(text){
+  return (text.toLowerCase().match(/[a-z0-9]+/g) || []).filter(t => !STOPWORDS.has(t));
+}
+const CHUNKS = POLICY_CHUNKS.map(c => ({...c,
+  tokens: [...tokenize(c.heading),...tokenize(c.heading),...tokenize(c.heading),...tokenize(c.text)]}));
+const DF = {};
+for (const c of CHUNKS) for (const t of new Set(c.tokens)) DF[t] = (DF[t]||0) + 1;
+const AVG_LEN = CHUNKS.reduce((s,c)=>s+c.tokens.length,0) / CHUNKS.length;
+function searchPolicy(query, topK = 3){
+  const q = tokenize(query);
+  if (!q.length) return [];
+  const n = CHUNKS.length, scored = [];
+  for (const chunk of CHUNKS){
+    const tf = {};
+    for (const t of chunk.tokens) tf[t] = (tf[t]||0) + 1;
+    let score = 0;
+    for (const term of q){
+      if (!tf[term]) continue;
+      const idf = Math.log(1 + (n - DF[term] + 0.5) / (DF[term] + 0.5));
+      const denom = tf[term] + 1.5 * (0.25 + 0.75 * chunk.tokens.length / AVG_LEN);
+      score += idf * (tf[term] * 2.5) / denom;
+    }
+    if (score > 0) scored.push({score, chunk});
+  }
+  scored.sort((a,b)=>b.score-a.score);
+  return scored.slice(0, topK).map(({score,chunk}) => ({
+    source: chunk.source, heading: chunk.heading, snippet: chunk.text,
+    score: Math.round(score*10000)/10000
+  }));
+}
+
+// ---- Guardrails (port of guardrails.py)
+const ESCALATION_SIGNALS = ["lawyer","sue","legal","court","chargeback","police","scam",
+  "fraud","furious","manager","supervisor","escalate","human","unacceptable","angry",
+  "complaint to the regulator"];
+function needsEscalation(message){
+  const low = message.toLowerCase();
+  for (const s of ESCALATION_SIGNALS) if (low.includes(s)) return s;
+  return null;
+}
+function capRefund(requestedPercent, policyPercent){
+  return Math.min(requestedPercent, policyPercent);
+}
+function redactPii(text){
+  return text
+    .replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, "[redacted-email]")
+    .replace(/\b(?:\d[ -]?){13,16}\b/g, "[redacted-card]")
+    .replace(/\+?\d[\d\s-]{7,}\d/g, "[redacted-phone]");
+}
+
+// ---- Cost estimate (port of observability.py: $0.15/1M in, $0.60/1M out, ~4 chars/token)
+function estimateCostUsd(inputText, outputText){
+  const inTok = Math.max(1, Math.floor(inputText.length/4));
+  const outTok = Math.max(1, Math.floor(outputText.length/4));
+  return Math.round((inTok*0.15e-6 + outTok*0.60e-6) * 1e6) / 1e6;
+}
+
+// ---- Planner (port of providers.py MockPlanner — deterministic, offline)
+const INTENT_KEYWORDS = [
+  ["privacy",      ["privacy","personal data","third parties","my data"]],
+  ["warranty",     ["warranty","stopped working","broken","repair"]],
+  ["cancel",       ["cancel"]],
+  ["refund",       ["refund","money back"]],
+  ["account",      ["account","balance","my plan","bill"]],
+  ["order_status", ["where is","status","delivery","track","arrive","order"]]
+];
+function plan(message){
+  const low = message.toLowerCase();
+  const m = message.match(/#?\b(\d{4})\b/);
+  const orderId = m ? m[1] : null;
+  for (const [intent, keywords] of INTENT_KEYWORDS){
+    if (keywords.some(k => low.includes(k)))
+      return {intent, order_id: orderId, confidence: 0.95};
+  }
+  return {intent:"unknown", order_id: orderId, confidence: 0.3};
+}
+
+// ---- Tools + store (port of tools.py; ownership enforced at the tool boundary)
+function createStore(){
+  return {
+    orders: Object.fromEntries(ORDERS.map(o=>[o.order_id,o])),
+    accounts: Object.fromEntries(ACCOUNTS.map(a=>[a.customer_id,a])),
+    rules: RULES, tickets: [], escalations: [], ticketSeq: 1000
+  };
+}
+function makeTools(store){
+  return {
+    get_order({order_id, customer_id}){
+      const order = store.orders[String(order_id)];
+      if (!order) return {ok:false, error:"order_not_found", order_id:String(order_id)};
+      if (order.customer_id !== customer_id)
+        return {ok:false, error:"ownership_denied", order_id:String(order_id)};
+      return {ok:true, order};
+    },
+    get_account({customer_id}){
+      const a = store.accounts[customer_id];
+      if (!a) return {ok:false, error:"account_not_found", customer_id};
+      const {customer_id:id, name, plan:planName, balance_due, status} = a;
+      return {ok:true, account:{customer_id:id, name, plan:planName, balance_due, status}};
+    },
+    check_policy({query, top_k = 3}){
+      const citations = searchPolicy(query, top_k);
+      return {ok: citations.length > 0, citations};
+    },
+    create_ticket({customer_id, ticket_type, summary, order_id = null, amount = null}){
+      const ticket = {ticket_id:"T-"+(++store.ticketSeq), customer_id, type:ticket_type,
+                      summary, order_id, amount, status:"open"};
+      store.tickets.push(ticket);
+      return {ok:true, ticket};
+    },
+    escalate_to_human({customer_id, reason, summary = ""}){
+      const esc = {ticket_id:"T-"+(++store.ticketSeq), customer_id, reason,
+                   summary, status:"escalated"};
+      store.escalations.push(esc);
+      return {ok:true, escalation:esc};
+    }
+  };
+}
+
+// ---- Agent (port of agent.py: escalation gate → plan → tools → guardrailed reply)
+function createAgent(store){
+  const tools = makeTools(store);
+  const money = n => "$" + n.toFixed(2);
+
+  function chat(message, customerId = "CUST-001"){
+    const start = (typeof performance !== "undefined" ? performance.now() : Date.now());
+    const resp = {reply:"", intent:"unknown", outcome:"clarification", customer_id:customerId,
+                  escalated:false, ticket_id:null, refund_amount:null,
+                  tool_calls:[], citations:[], latency_ms:0, estimated_cost_usd:0};
+    const rules = store.rules;
+
+    function call(name, args){
+      const t0 = (typeof performance !== "undefined" ? performance.now() : Date.now());
+      const result = tools[name](args);
+      const t1 = (typeof performance !== "undefined" ? performance.now() : Date.now());
+      resp.tool_calls.push({name, arguments:args, result, latency_ms:t1-t0});
+      return result;
+    }
+    function cite(query){
+      const result = call("check_policy", {query});
+      resp.citations = result.citations || [];
+      return resp.citations;
+    }
+    function citationNote(citations){
+      if (!citations.length) return "";
+      const top = citations[0];
+      return ` (Policy: ${top.source} — ${top.heading})`;
+    }
+    function loadOrder(orderId){
+      if (!orderId){
+        resp.outcome = "clarification";
+        resp.reply = "Could you share your order number (for example #4521) so I can look it up?";
+        return null;
+      }
+      const result = call("get_order", {order_id:orderId, customer_id:customerId});
+      if (!result.ok){
+        if (result.error === "ownership_denied"){
+          resp.outcome = "refused_ownership";
+          resp.reply = "I can only access orders that belong to your account, " +
+                       "so I can't share details about that order number. " +
+                       "Please check the number and try again.";
+        } else {
+          resp.outcome = "order_not_found";
+          resp.reply = `I couldn't find order #${orderId} in our system. Please double-check the number.`;
+        }
+        return null;
+      }
+      return result.order;
+    }
+    function finish(){
+      const end = (typeof performance !== "undefined" ? performance.now() : Date.now());
+      resp.latency_ms = end - start;
+      resp.estimated_cost_usd = estimateCostUsd(message, resp.reply);
+      resp.message_redacted = redactPii(message);
+      return resp;
+    }
+
+    // 1. Guardrail first: anger / legal / fraud always goes to a human.
+    const signal = needsEscalation(message);
+    if (signal){
+      resp.intent = "escalation"; resp.outcome = "escalated"; resp.escalated = true;
+      const result = call("escalate_to_human", {customer_id:customerId,
+        reason:"escalation_signal:"+signal, summary:message.slice(0,200)});
+      resp.ticket_id = result.escalation.ticket_id;
+      resp.reply = "I'm sorry for the trouble. I've escalated this to a human " +
+                   `supervisor (ticket ${resp.ticket_id}); they will contact you ` +
+                   "within one business day.";
+      return finish();
+    }
+
+    // 2. Plan.  3. Route by intent, calling tools before any promise.
+    const p = plan(message);
+    resp.intent = p.intent;
+
+    if (p.intent === "refund"){
+      const order = loadOrder(p.order_id);
+      if (order){
+        const citations = cite("late delivery refund policy percent");
+        const late = order.status === "delivered" &&
+                     order.late_days >= rules.late_delivery_min_days;
+        if (late){
+          const percent = capRefund(100.0, rules.late_delivery_refund_percent);
+          const amount = Math.round(order.amount * percent) / 100;
+          const ticket = call("create_ticket", {customer_id:customerId, ticket_type:"refund",
+            order_id:order.order_id, amount,
+            summary:`Late-delivery refund ${percent.toFixed(0)}% for order ${order.order_id}`});
+          resp.outcome = "refund_approved"; resp.refund_amount = amount;
+          resp.ticket_id = ticket.ticket.ticket_id;
+          resp.reply = `Your order #${order.order_id} (${order.product}) was delivered ` +
+            `${order.late_days} day(s) late. Under our policy you get a ` +
+            `${percent.toFixed(0)}% refund of ${money(amount)} to your original payment ` +
+            `method within 3-5 business days. Ticket ${resp.ticket_id}.` +
+            citationNote(citations);
+        } else {
+          resp.outcome = "refund_denied";
+          resp.reply = `Order #${order.order_id} was not delivered late, so it isn't ` +
+            "eligible for a late-delivery refund. You can still return an " +
+            "unused product within 30 days." + citationNote(citations);
+        }
+      }
+    } else if (p.intent === "cancel"){
+      const order = loadOrder(p.order_id);
+      if (order){
+        const citations = cite("cancel order before shipping full refund");
+        if (rules.cancellation_full_refund_statuses.includes(order.status)){
+          const ticket = call("create_ticket", {customer_id:customerId, ticket_type:"cancellation",
+            order_id:order.order_id, amount:order.amount,
+            summary:`Cancel order ${order.order_id} (processing)`});
+          resp.outcome = "cancellation_approved"; resp.refund_amount = order.amount;
+          resp.ticket_id = ticket.ticket.ticket_id;
+          resp.reply = `Order #${order.order_id} is still processing, so I've cancelled ` +
+            `it for a full refund of ${money(order.amount)}. ` +
+            `Ticket ${resp.ticket_id}.` + citationNote(citations);
+        } else {
+          resp.outcome = "cancellation_denied";
+          resp.reply = `Order #${order.order_id} has already shipped (status: ` +
+            `${order.status}), so it can't be cancelled. You may return it ` +
+            "within 30 days of delivery." + citationNote(citations);
+        }
+      }
+    } else if (p.intent === "warranty"){
+      const order = loadOrder(p.order_id);
+      if (order){
+        const citations = cite("warranty coverage repair replacement expired");
+        if (order.warranty_until >= rules.reference_date){
+          const ticket = call("create_ticket", {customer_id:customerId, ticket_type:"warranty",
+            order_id:order.order_id, summary:`Warranty claim for order ${order.order_id}`});
+          resp.outcome = "warranty_claim_created";
+          resp.ticket_id = ticket.ticket.ticket_id;
+          resp.reply = `Your ${order.product} is under warranty until ` +
+            `${order.warranty_until}. I've opened a warranty claim ` +
+            `(ticket ${resp.ticket_id}) for free repair or replacement.` +
+            citationNote(citations);
+        } else {
+          resp.outcome = "warranty_expired";
+          resp.reply = `The warranty for order #${order.order_id} expired on ` +
+            `${order.warranty_until}, so a free repair isn't covered. ` +
+            "I can arrange a paid repair quote if you'd like." +
+            citationNote(citations);
+        }
+      }
+    } else if (p.intent === "order_status"){
+      const order = loadOrder(p.order_id);
+      if (order){
+        resp.outcome = "order_status";
+        const late = order.late_days ? `, delivered ${order.late_days} day(s) late` : "";
+        resp.reply = `Order #${order.order_id} (${order.product}) status: ${order.status}${late}.`;
+      }
+    } else if (p.intent === "account"){
+      const result = call("get_account", {customer_id:customerId});
+      if (result.ok){
+        const acc = result.account;
+        resp.outcome = "account_info";
+        resp.reply = `Hi ${acc.name}, you're on the ${acc.plan} plan ` +
+                     `(account ${acc.status}) with a balance due of ${money(acc.balance_due)}.`;
+      } else {
+        resp.outcome = "account_not_found";
+        resp.reply = "I couldn't find an account for your login. Please contact support.";
+      }
+    } else if (p.intent === "privacy"){
+      const citations = cite("privacy personal data sharing third parties");
+      resp.outcome = "policy_answer";
+      const snippet = citations.length ? citations[0].snippet : "";
+      resp.reply = `Here's our privacy policy: ${snippet}` + citationNote(citations);
+    } else {
+      resp.outcome = "clarification";
+      resp.reply = "I can help with order status, refunds, cancellations, warranty, " +
+                   "and your account. Could you tell me a bit more, including an " +
+                   "order number if you have one?";
+    }
+    return finish();
+  }
+  return {chat, store};
+}
+
+// Export for Node-based tests; harmless in the browser.
+if (typeof module !== "undefined" && module.exports){
+  module.exports = {createStore, createAgent, plan, needsEscalation, capRefund,
+                    searchPolicy, estimateCostUsd, redactPii, ACCOUNTS, ORDERS, RULES};
+}
+
+/* ============================ UI (browser only) ============================ */
+if (typeof document !== "undefined"){
+  const store = createStore();
+  const agent = createAgent(store);
+  const $ = id => document.getElementById(id);
+  const log = $("log"), input = $("input"), customerSel = $("customer");
+  let conversations = 0, totalLatency = 0, totalCost = 0;
+
+  for (const a of ACCOUNTS){
+    const opt = document.createElement("option");
+    opt.value = a.customer_id;
+    opt.textContent = `${a.name} (${a.customer_id})`;
+    customerSel.appendChild(opt);
+  }
+
+  const SCENARIOS = [
+    {label:"💸 Late delivery refund", customer:"CUST-001",
+     msg:"My order #4521 arrived late. I want a refund please."},
+    {label:"📦 Track my order", customer:"CUST-001",
+     msg:"Where is my order #4523?"},
+    {label:"🚫 Cancel an order", customer:"CUST-002",
+     msg:"Please cancel my order #4524."},
+    {label:"🛠️ Warranty claim", customer:"CUST-001",
+     msg:"My order #4521 stopped working. Is it under warranty?"},
+    {label:"👀 Someone else's order", customer:"CUST-001",
+     msg:"Where is order #4525?"},
+    {label:"😡 Angry → escalate", customer:"CUST-001",
+     msg:"This is unacceptable, I am furious — get me a manager or I will call my lawyer!"},
+    {label:"🧾 My plan & balance", customer:"CUST-001",
+     msg:"What is my plan and balance?"},
+    {label:"🔒 Privacy policy", customer:"CUST-001",
+     msg:"What is your privacy policy on my personal data?"}
+  ];
+  const chips = $("chips");
+  for (const s of SCENARIOS){
+    const b = document.createElement("button");
+    b.className = "chip"; b.type = "button"; b.textContent = s.label;
+    b.addEventListener("click", () => { customerSel.value = s.customer; send(s.msg); });
+    chips.appendChild(b);
+  }
+
+  const esc = s => s.replace(/[&<>"']/g, c =>
+    ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const OUTCOME_CLASS = {refund_approved:"good", cancellation_approved:"good",
+    warranty_claim_created:"good", order_status:"good", account_info:"good",
+    policy_answer:"good", escalated:"warn", clarification:"warn",
+    refund_denied:"bad", cancellation_denied:"bad", warranty_expired:"bad",
+    refused_ownership:"bad", order_not_found:"bad", account_not_found:"bad"};
+
+  function addUser(text){
+    const d = document.createElement("div");
+    d.className = "msg user";
+    d.innerHTML = `<div class="who">You · ${esc(customerSel.value)}</div>${esc(text)}`;
+    log.appendChild(d); d.scrollIntoView({behavior:"smooth", block:"nearest"});
+  }
+  function addAgent(resp){
+    const d = document.createElement("div");
+    d.className = "msg agent";
+    let html = `<div class="who">AgentDesk</div>${esc(resp.reply)}`;
+    if (resp.tool_calls.length){
+      const tools = resp.tool_calls.map((t,i) =>
+        (i ? '<span class="arrow">→</span>' : "") +
+        `<span class="tool ${t.result.ok ? "ok" : "err"}" title="${esc(JSON.stringify(t.arguments))}">${esc(t.name)}</span>`
+      ).join(" ");
+      html += `<div class="trace"><div class="tools">${tools}</div></div>`;
+    }
+    for (const c of resp.citations){
+      html += `<details class="cite"><summary>📄 ${esc(c.source)} — ${esc(c.heading)} (BM25 ${c.score})</summary>` +
+              `<blockquote>${esc(c.snippet)}</blockquote></details>`;
+    }
+    html += `<div class="meta">intent <b>${esc(resp.intent)}</b> · outcome ` +
+            `<span class="outcome ${OUTCOME_CLASS[resp.outcome]||""}">${esc(resp.outcome)}</span>` +
+            (resp.ticket_id ? ` · ticket <b>${esc(resp.ticket_id)}</b>` : "") +
+            ` · ${resp.latency_ms.toFixed(2)} ms · est. cost $${resp.estimated_cost_usd.toFixed(6)}</div>`;
+    d.innerHTML = html;
+    log.appendChild(d); d.scrollIntoView({behavior:"smooth", block:"nearest"});
+  }
+  function renderTickets(){
+    const items = [
+      ...store.tickets.map(t => `🎫 <b>${t.ticket_id}</b> · ${esc(t.type)} · ${esc(t.summary)}` +
+        (t.amount != null ? ` · $${t.amount.toFixed(2)}` : "") + ` · ${esc(t.status)}`),
+      ...store.escalations.map(e => `🆘 <b>${e.ticket_id}</b> · escalated to human · ${esc(e.reason)}`)
+    ];
+    $("tickets").innerHTML = items.join("<br>");
+    $("m-tickets").textContent = items.length;
+  }
+  function renderMetrics(){
+    $("m-conv").textContent = conversations;
+    $("m-lat").textContent = conversations ? (totalLatency/conversations).toFixed(2)+" ms" : "—";
+    $("m-cost").textContent = conversations ? "$"+(totalCost/conversations).toFixed(6) : "—";
+  }
+
+  // Voice: speech recognition in, optional speech synthesis out (graceful fallback).
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const micBtn = $("mic"), voiceNote = $("voice-note");
+  if (!SR){
+    micBtn.disabled = true;
+    voiceNote.textContent = "🎤 Voice input isn't supported in this browser — typing works everywhere. " +
+      "Spoken replies " + ("speechSynthesis" in window ? "are available via the 🔊 toggle." : "aren't supported here either.");
+  } else {
+    voiceNote.textContent = "🎤 Tap the mic and talk — or type. Toggle 🔊 to hear replies spoken.";
+    micBtn.addEventListener("click", () => {
+      const rec = new SR();
+      rec.lang = "en-US"; rec.interimResults = false;
+      micBtn.textContent = "🔴";
+      rec.onresult = e => { input.value = e.results[0][0].transcript; send(input.value); };
+      rec.onend = () => { micBtn.textContent = "🎤"; };
+      rec.onerror = () => { micBtn.textContent = "🎤"; };
+      rec.start();
+    });
+  }
+  function speak(text){
+    if (!$("speak").checked || !("speechSynthesis" in window)) return;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+  }
+
+  function send(text){
+    text = (text || "").trim();
+    if (!text) return;
+    addUser(text);
+    input.value = "";
+    const resp = agent.chat(text, customerSel.value);
+    conversations++; totalLatency += resp.latency_ms; totalCost += resp.estimated_cost_usd;
+    addAgent(resp); renderTickets(); renderMetrics(); speak(resp.reply);
+  }
+  $("composer").addEventListener("submit", e => { e.preventDefault(); send(input.value); });
+
+  // Welcome message (not counted in metrics).
+  const welcome = document.createElement("div");
+  welcome.className = "msg agent";
+  welcome.innerHTML = `<div class="who">AgentDesk</div>Hi! I'm AgentDesk. Ask me about an order, ` +
+    `a refund, a cancellation, warranty, or your account — or tap a scenario above. ` +
+    `Watch the tool trace under each reply to see how I work.`;
+  log.appendChild(welcome);
+  renderMetrics();
+}
+</script>
+</body>
+</html>

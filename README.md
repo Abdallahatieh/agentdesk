@@ -17,6 +17,22 @@ planner, so anyone can clone it and reproduce every number below.
 > policy you get a 20% refund of $24.00 … Ticket T-1001.
 > (Policy: refund-policy.md — Late delivery refund)"
 
+## ▶️ Live demo
+
+**[abdallahatieh.github.io/agentdesk](https://abdallahatieh.github.io/agentdesk/)** —
+try AgentDesk right in your browser, no install and no API keys. Pick a demo
+customer or tap a scenario (late refund, tracking, cancellation, warranty,
+someone else's order, angry-customer escalation, account, privacy), chat by
+text or voice, and watch every reply's tool-call trace
+(`get_order → check_policy → create_ticket`), policy citations, latency, and
+estimated cost. The page is a self-contained in-browser port of the agent
+logic in this repo ([`docs/index.html`](docs/index.html), served via GitHub Pages).
+
+Prefer the real backend? The full **FastAPI service** (`/chat`, `/health`,
+`/metrics`) runs locally with `uvicorn app.main:app` or Docker, and the
+included [`render.yaml`](render.yaml) deploys it to Render's free tier
+straight from this repo.
+
 ## Why this exists
 
 Every bank, telecom, and e-commerce company wants an AI support agent. The
@@ -139,7 +155,7 @@ data/        seed orders/accounts, policy_rules.json, policies/*.md
 demo/        chat + voice UI (Web Speech API, graceful fallback)
 evals/       50 scenarios, runner, results.json
 tests/       25 unit tests (tools, guardrails, RAG, agent flows, MCP protocol)
-docs/        ARCHITECTURE.md
+docs/        ARCHITECTURE.md, index.html (GitHub Pages live demo)
 ```
 
 ## Roadmap
