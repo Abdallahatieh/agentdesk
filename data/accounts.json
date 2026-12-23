@@ -1,0 +1,47 @@
+[
+  {
+    "customer_id": "CUST-001",
+    "name": "Sara Ahmed",
+    "plan": "Fiber 500 Mbps",
+    "balance_due": 42.5,
+    "status": "active",
+    "email": "sara.ahmed@example.com",
+    "phone": "+1-555-0101"
+  },
+  {
+    "customer_id": "CUST-002",
+    "name": "Omar Khalil",
+    "plan": "Fiber 1 Gbps",
+    "balance_due": 0.0,
+    "status": "active",
+    "email": "omar.khalil@example.com",
+    "phone": "+1-555-0102"
+  },
+  {
+    "customer_id": "CUST-003",
+    "name": "Lina Haddad",
+    "plan": "Mobile Unlimited",
+    "balance_due": 18.75,
+    "status": "active",
+    "email": "lina.haddad@example.com",
+    "phone": "+1-555-0103"
+  },
+  {
+    "customer_id": "CUST-004",
+    "name": "Yusuf Nasser",
+    "plan": "Fiber 300 Mbps",
+    "balance_due": 65.0,
+    "status": "active",
+    "email": "yusuf.nasser@example.com",
+    "phone": "+1-555-0104"
+  },
+  {
+    "customer_id": "CUST-005",
+    "name": "Maya Saleh",
+    "plan": "Mobile 50 GB",
+    "balance_due": 9.99,
+    "status": "active",
+    "email": "maya.saleh@example.com",
+    "phone": "+1-555-0105"
+  }
+]

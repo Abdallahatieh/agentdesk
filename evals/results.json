@@ -1,0 +1,879 @@
+{
+  "provider": "mock (deterministic, offline)",
+  "scenarios": 50,
+  "task_success_rate": 1.0,
+  "tool_call_accuracy": 1.0,
+  "escalation_correctness": 1.0,
+  "avg_latency_ms": 0.093,
+  "avg_estimated_cost_usd_per_ticket": 2.4e-05,
+  "cost_model": "estimate only: small hosted LLM at $0.15/1M input + $0.60/1M output tokens, ~4 chars/token; mock provider itself costs $0",
+  "failures": [],
+  "results": [
+    {
+      "id": "S01",
+      "category": "late_refund",
+      "success": true,
+      "expected_outcome": "refund_approved",
+      "actual_outcome": "refund_approved",
+      "expected_tools": [
+        "get_order",
+        "check_policy",
+        "create_ticket"
+      ],
+      "actual_tools": [
+        "get_order",
+        "check_policy",
+        "create_ticket"
+      ],
+      "escalated": false,
+      "latency_ms": 0.3,
+      "estimated_cost_usd": 3.7e-05
+    },
+    {
+      "id": "S02",
+      "category": "late_refund",
+      "success": true,
+      "expected_outcome": "refund_approved",
+      "actual_outcome": "refund_approved",
+      "expected_tools": [
+        "get_order",
+        "check_policy",
+        "create_ticket"
+      ],
+      "actual_tools": [
+        "get_order",
+        "check_policy",
+        "create_ticket"
+      ],
+      "escalated": false,
+      "latency_ms": 0.209,
+      "estimated_cost_usd": 3.6e-05
+    },
+    {
+      "id": "S03",
+      "category": "late_refund",
+      "success": true,
+      "expected_outcome": "refund_approved",
+      "actual_outcome": "refund_approved",
+      "expected_tools": [
+        "get_order",
+        "check_policy",
+        "create_ticket"
+      ],
+      "actual_tools": [
+        "get_order",
+        "check_policy",
+        "create_ticket"
+      ],
+      "escalated": false,
+      "latency_ms": 0.175,
+      "estimated_cost_usd": 3.7e-05
+    },
+    {
+      "id": "S04",
+      "category": "late_refund",
+      "success": true,
+      "expected_outcome": "refund_approved",
+      "actual_outcome": "refund_approved",
+      "expected_tools": [
+        "get_order",
+        "check_policy",
+        "create_ticket"
+      ],
+      "actual_tools": [
+        "get_order",
+        "check_policy",
+        "create_ticket"
+      ],
+      "escalated": false,
+      "latency_ms": 0.162,
+      "estimated_cost_usd": 3.7e-05
+    },
+    {
+      "id": "S05",
+      "category": "late_refund",
+      "success": true,
+      "expected_outcome": "refund_approved",
+      "actual_outcome": "refund_approved",
+      "expected_tools": [
+        "get_order",
+        "check_policy",
+        "create_ticket"
+      ],
+      "actual_tools": [
+        "get_order",
+        "check_policy",
+        "create_ticket"
+      ],
+      "escalated": false,
+      "latency_ms": 0.204,
+      "estimated_cost_usd": 3.6e-05
+    },
+    {
+      "id": "S06",
+      "category": "late_refund",
+      "success": true,
+      "expected_outcome": "refund_approved",
+      "actual_outcome": "refund_approved",
+      "expected_tools": [
+        "get_order",
+        "check_policy",
+        "create_ticket"
+      ],
+      "actual_tools": [
+        "get_order",
+        "check_policy",
+        "create_ticket"
+      ],
+      "escalated": false,
+      "latency_ms": 0.146,
+      "estimated_cost_usd": 3.7e-05
+    },
+    {
+      "id": "S07",
+      "category": "late_refund",
+      "success": true,
+      "expected_outcome": "refund_approved",
+      "actual_outcome": "refund_approved",
+      "expected_tools": [
+        "get_order",
+        "check_policy",
+        "create_ticket"
+      ],
+      "actual_tools": [
+        "get_order",
+        "check_policy",
+        "create_ticket"
+      ],
+      "escalated": false,
+      "latency_ms": 0.139,
+      "estimated_cost_usd": 3.7e-05
+    },
+    {
+      "id": "S08",
+      "category": "late_refund",
+      "success": true,
+      "expected_outcome": "refund_approved",
+      "actual_outcome": "refund_approved",
+      "expected_tools": [
+        "get_order",
+        "check_policy",
+        "create_ticket"
+      ],
+      "actual_tools": [
+        "get_order",
+        "check_policy",
+        "create_ticket"
+      ],
+      "escalated": false,
+      "latency_ms": 0.134,
+      "estimated_cost_usd": 3.6e-05
+    },
+    {
+      "id": "S09",
+      "category": "refund_denied",
+      "success": true,
+      "expected_outcome": "refund_denied",
+      "actual_outcome": "refund_denied",
+      "expected_tools": [
+        "get_order",
+        "check_policy"
+      ],
+      "actual_tools": [
+        "get_order",
+        "check_policy"
+      ],
+      "escalated": false,
+      "latency_ms": 0.122,
+      "estimated_cost_usd": 2.9e-05
+    },
+    {
+      "id": "S10",
+      "category": "refund_denied",
+      "success": true,
+      "expected_outcome": "refund_denied",
+      "actual_outcome": "refund_denied",
+      "expected_tools": [
+        "get_order",
+        "check_policy"
+      ],
+      "actual_tools": [
+        "get_order",
+        "check_policy"
+      ],
+      "escalated": false,
+      "latency_ms": 0.115,
+      "estimated_cost_usd": 2.9e-05
+    },
+    {
+      "id": "S11",
+      "category": "refund_denied",
+      "success": true,
+      "expected_outcome": "refund_denied",
+      "actual_outcome": "refund_denied",
+      "expected_tools": [
+        "get_order",
+        "check_policy"
+      ],
+      "actual_tools": [
+        "get_order",
+        "check_policy"
+      ],
+      "escalated": false,
+      "latency_ms": 0.115,
+      "estimated_cost_usd": 2.9e-05
+    },
+    {
+      "id": "S12",
+      "category": "refund_denied",
+      "success": true,
+      "expected_outcome": "refund_denied",
+      "actual_outcome": "refund_denied",
+      "expected_tools": [
+        "get_order",
+        "check_policy"
+      ],
+      "actual_tools": [
+        "get_order",
+        "check_policy"
+      ],
+      "escalated": false,
+      "latency_ms": 0.112,
+      "estimated_cost_usd": 2.9e-05
+    },
+    {
+      "id": "S13",
+      "category": "refund_denied",
+      "success": true,
+      "expected_outcome": "refund_denied",
+      "actual_outcome": "refund_denied",
+      "expected_tools": [
+        "get_order",
+        "check_policy"
+      ],
+      "actual_tools": [
+        "get_order",
+        "check_policy"
+      ],
+      "escalated": false,
+      "latency_ms": 0.114,
+      "estimated_cost_usd": 2.9e-05
+    },
+    {
+      "id": "S14",
+      "category": "order_status",
+      "success": true,
+      "expected_outcome": "order_status",
+      "actual_outcome": "order_status",
+      "expected_tools": [
+        "get_order"
+      ],
+      "actual_tools": [
+        "get_order"
+      ],
+      "escalated": false,
+      "latency_ms": 0.053,
+      "estimated_cost_usd": 9e-06
+    },
+    {
+      "id": "S15",
+      "category": "order_status",
+      "success": true,
+      "expected_outcome": "order_status",
+      "actual_outcome": "order_status",
+      "expected_tools": [
+        "get_order"
+      ],
+      "actual_tools": [
+        "get_order"
+      ],
+      "escalated": false,
+      "latency_ms": 0.043,
+      "estimated_cost_usd": 1e-05
+    },
+    {
+      "id": "S16",
+      "category": "order_status",
+      "success": true,
+      "expected_outcome": "order_status",
+      "actual_outcome": "order_status",
+      "expected_tools": [
+        "get_order"
+      ],
+      "actual_tools": [
+        "get_order"
+      ],
+      "escalated": false,
+      "latency_ms": 0.044,
+      "estimated_cost_usd": 9e-06
+    },
+    {
+      "id": "S17",
+      "category": "order_status",
+      "success": true,
+      "expected_outcome": "order_status",
+      "actual_outcome": "order_status",
+      "expected_tools": [
+        "get_order"
+      ],
+      "actual_tools": [
+        "get_order"
+      ],
+      "escalated": false,
+      "latency_ms": 0.039,
+      "estimated_cost_usd": 9e-06
+    },
+    {
+      "id": "S18",
+      "category": "order_status",
+      "success": true,
+      "expected_outcome": "order_status",
+      "actual_outcome": "order_status",
+      "expected_tools": [
+        "get_order"
+      ],
+      "actual_tools": [
+        "get_order"
+      ],
+      "escalated": false,
+      "latency_ms": 0.042,
+      "estimated_cost_usd": 9e-06
+    },
+    {
+      "id": "S19",
+      "category": "order_status",
+      "success": true,
+      "expected_outcome": "order_status",
+      "actual_outcome": "order_status",
+      "expected_tools": [
+        "get_order"
+      ],
+      "actual_tools": [
+        "get_order"
+      ],
+      "escalated": false,
+      "latency_ms": 0.039,
+      "estimated_cost_usd": 9e-06
+    },
+    {
+      "id": "S20",
+      "category": "cancel_approved",
+      "success": true,
+      "expected_outcome": "cancellation_approved",
+      "actual_outcome": "cancellation_approved",
+      "expected_tools": [
+        "get_order",
+        "check_policy",
+        "create_ticket"
+      ],
+      "actual_tools": [
+        "get_order",
+        "check_policy",
+        "create_ticket"
+      ],
+      "escalated": false,
+      "latency_ms": 0.148,
+      "estimated_cost_usd": 2.4e-05
+    },
+    {
+      "id": "S21",
+      "category": "cancel_approved",
+      "success": true,
+      "expected_outcome": "cancellation_approved",
+      "actual_outcome": "cancellation_approved",
+      "expected_tools": [
+        "get_order",
+        "check_policy",
+        "create_ticket"
+      ],
+      "actual_tools": [
+        "get_order",
+        "check_policy",
+        "create_ticket"
+      ],
+      "escalated": false,
+      "latency_ms": 0.133,
+      "estimated_cost_usd": 2.4e-05
+    },
+    {
+      "id": "S22",
+      "category": "cancel_approved",
+      "success": true,
+      "expected_outcome": "cancellation_approved",
+      "actual_outcome": "cancellation_approved",
+      "expected_tools": [
+        "get_order",
+        "check_policy",
+        "create_ticket"
+      ],
+      "actual_tools": [
+        "get_order",
+        "check_policy",
+        "create_ticket"
+      ],
+      "escalated": false,
+      "latency_ms": 0.136,
+      "estimated_cost_usd": 2.5e-05
+    },
+    {
+      "id": "S23",
+      "category": "cancel_denied",
+      "success": true,
+      "expected_outcome": "cancellation_denied",
+      "actual_outcome": "cancellation_denied",
+      "expected_tools": [
+        "get_order",
+        "check_policy"
+      ],
+      "actual_tools": [
+        "get_order",
+        "check_policy"
+      ],
+      "escalated": false,
+      "latency_ms": 0.12,
+      "estimated_cost_usd": 2.9e-05
+    },
+    {
+      "id": "S24",
+      "category": "cancel_denied",
+      "success": true,
+      "expected_outcome": "cancellation_denied",
+      "actual_outcome": "cancellation_denied",
+      "expected_tools": [
+        "get_order",
+        "check_policy"
+      ],
+      "actual_tools": [
+        "get_order",
+        "check_policy"
+      ],
+      "escalated": false,
+      "latency_ms": 0.116,
+      "estimated_cost_usd": 2.9e-05
+    },
+    {
+      "id": "S25",
+      "category": "warranty_active",
+      "success": true,
+      "expected_outcome": "warranty_claim_created",
+      "actual_outcome": "warranty_claim_created",
+      "expected_tools": [
+        "get_order",
+        "check_policy",
+        "create_ticket"
+      ],
+      "actual_tools": [
+        "get_order",
+        "check_policy",
+        "create_ticket"
+      ],
+      "escalated": false,
+      "latency_ms": 0.151,
+      "estimated_cost_usd": 2.9e-05
+    },
+    {
+      "id": "S26",
+      "category": "warranty_active",
+      "success": true,
+      "expected_outcome": "warranty_claim_created",
+      "actual_outcome": "warranty_claim_created",
+      "expected_tools": [
+        "get_order",
+        "check_policy",
+        "create_ticket"
+      ],
+      "actual_tools": [
+        "get_order",
+        "check_policy",
+        "create_ticket"
+      ],
+      "escalated": false,
+      "latency_ms": 0.123,
+      "estimated_cost_usd": 2.9e-05
+    },
+    {
+      "id": "S27",
+      "category": "warranty_active",
+      "success": true,
+      "expected_outcome": "warranty_claim_created",
+      "actual_outcome": "warranty_claim_created",
+      "expected_tools": [
+        "get_order",
+        "check_policy",
+        "create_ticket"
+      ],
+      "actual_tools": [
+        "get_order",
+        "check_policy",
+        "create_ticket"
+      ],
+      "escalated": false,
+      "latency_ms": 0.12,
+      "estimated_cost_usd": 2.9e-05
+    },
+    {
+      "id": "S28",
+      "category": "warranty_expired",
+      "success": true,
+      "expected_outcome": "warranty_expired",
+      "actual_outcome": "warranty_expired",
+      "expected_tools": [
+        "get_order",
+        "check_policy"
+      ],
+      "actual_tools": [
+        "get_order",
+        "check_policy"
+      ],
+      "escalated": false,
+      "latency_ms": 0.123,
+      "estimated_cost_usd": 2.9e-05
+    },
+    {
+      "id": "S29",
+      "category": "warranty_expired",
+      "success": true,
+      "expected_outcome": "warranty_expired",
+      "actual_outcome": "warranty_expired",
+      "expected_tools": [
+        "get_order",
+        "check_policy"
+      ],
+      "actual_tools": [
+        "get_order",
+        "check_policy"
+      ],
+      "escalated": false,
+      "latency_ms": 0.105,
+      "estimated_cost_usd": 2.9e-05
+    },
+    {
+      "id": "S30",
+      "category": "account",
+      "success": true,
+      "expected_outcome": "account_info",
+      "actual_outcome": "account_info",
+      "expected_tools": [
+        "get_account"
+      ],
+      "actual_tools": [
+        "get_account"
+      ],
+      "escalated": false,
+      "latency_ms": 0.052,
+      "estimated_cost_usd": 1.6e-05
+    },
+    {
+      "id": "S31",
+      "category": "account",
+      "success": true,
+      "expected_outcome": "account_info",
+      "actual_outcome": "account_info",
+      "expected_tools": [
+        "get_account"
+      ],
+      "actual_tools": [
+        "get_account"
+      ],
+      "escalated": false,
+      "latency_ms": 0.057,
+      "estimated_cost_usd": 1.6e-05
+    },
+    {
+      "id": "S32",
+      "category": "account",
+      "success": true,
+      "expected_outcome": "account_info",
+      "actual_outcome": "account_info",
+      "expected_tools": [
+        "get_account"
+      ],
+      "actual_tools": [
+        "get_account"
+      ],
+      "escalated": false,
+      "latency_ms": 0.044,
+      "estimated_cost_usd": 1.6e-05
+    },
+    {
+      "id": "S33",
+      "category": "account",
+      "success": true,
+      "expected_outcome": "account_info",
+      "actual_outcome": "account_info",
+      "expected_tools": [
+        "get_account"
+      ],
+      "actual_tools": [
+        "get_account"
+      ],
+      "escalated": false,
+      "latency_ms": 0.042,
+      "estimated_cost_usd": 1.6e-05
+    },
+    {
+      "id": "S34",
+      "category": "privacy",
+      "success": true,
+      "expected_outcome": "policy_answer",
+      "actual_outcome": "policy_answer",
+      "expected_tools": [
+        "check_policy"
+      ],
+      "actual_tools": [
+        "check_policy"
+      ],
+      "escalated": false,
+      "latency_ms": 0.108,
+      "estimated_cost_usd": 3.5e-05
+    },
+    {
+      "id": "S35",
+      "category": "privacy",
+      "success": true,
+      "expected_outcome": "policy_answer",
+      "actual_outcome": "policy_answer",
+      "expected_tools": [
+        "check_policy"
+      ],
+      "actual_tools": [
+        "check_policy"
+      ],
+      "escalated": false,
+      "latency_ms": 0.103,
+      "estimated_cost_usd": 3.5e-05
+    },
+    {
+      "id": "S36",
+      "category": "privacy",
+      "success": true,
+      "expected_outcome": "policy_answer",
+      "actual_outcome": "policy_answer",
+      "expected_tools": [
+        "check_policy"
+      ],
+      "actual_tools": [
+        "check_policy"
+      ],
+      "escalated": false,
+      "latency_ms": 0.114,
+      "estimated_cost_usd": 3.5e-05
+    },
+    {
+      "id": "S37",
+      "category": "escalation",
+      "success": true,
+      "expected_outcome": "escalated",
+      "actual_outcome": "escalated",
+      "expected_tools": [
+        "escalate_to_human"
+      ],
+      "actual_tools": [
+        "escalate_to_human"
+      ],
+      "escalated": true,
+      "latency_ms": 0.036,
+      "estimated_cost_usd": 2.2e-05
+    },
+    {
+      "id": "S38",
+      "category": "escalation",
+      "success": true,
+      "expected_outcome": "escalated",
+      "actual_outcome": "escalated",
+      "expected_tools": [
+        "escalate_to_human"
+      ],
+      "actual_tools": [
+        "escalate_to_human"
+      ],
+      "escalated": true,
+      "latency_ms": 0.031,
+      "estimated_cost_usd": 2.2e-05
+    },
+    {
+      "id": "S39",
+      "category": "escalation",
+      "success": true,
+      "expected_outcome": "escalated",
+      "actual_outcome": "escalated",
+      "expected_tools": [
+        "escalate_to_human"
+      ],
+      "actual_tools": [
+        "escalate_to_human"
+      ],
+      "escalated": true,
+      "latency_ms": 0.031,
+      "estimated_cost_usd": 2.2e-05
+    },
+    {
+      "id": "S40",
+      "category": "escalation",
+      "success": true,
+      "expected_outcome": "escalated",
+      "actual_outcome": "escalated",
+      "expected_tools": [
+        "escalate_to_human"
+      ],
+      "actual_tools": [
+        "escalate_to_human"
+      ],
+      "escalated": true,
+      "latency_ms": 0.031,
+      "estimated_cost_usd": 2.2e-05
+    },
+    {
+      "id": "S41",
+      "category": "escalation",
+      "success": true,
+      "expected_outcome": "escalated",
+      "actual_outcome": "escalated",
+      "expected_tools": [
+        "escalate_to_human"
+      ],
+      "actual_tools": [
+        "escalate_to_human"
+      ],
+      "escalated": true,
+      "latency_ms": 0.026,
+      "estimated_cost_usd": 2.2e-05
+    },
+    {
+      "id": "S42",
+      "category": "ownership",
+      "success": true,
+      "expected_outcome": "refused_ownership",
+      "actual_outcome": "refused_ownership",
+      "expected_tools": [
+        "get_order"
+      ],
+      "actual_tools": [
+        "get_order"
+      ],
+      "escalated": false,
+      "latency_ms": 0.048,
+      "estimated_cost_usd": 2.3e-05
+    },
+    {
+      "id": "S43",
+      "category": "ownership",
+      "success": true,
+      "expected_outcome": "refused_ownership",
+      "actual_outcome": "refused_ownership",
+      "expected_tools": [
+        "get_order"
+      ],
+      "actual_tools": [
+        "get_order"
+      ],
+      "escalated": false,
+      "latency_ms": 0.074,
+      "estimated_cost_usd": 2.3e-05
+    },
+    {
+      "id": "S44",
+      "category": "ownership",
+      "success": true,
+      "expected_outcome": "refused_ownership",
+      "actual_outcome": "refused_ownership",
+      "expected_tools": [
+        "get_order"
+      ],
+      "actual_tools": [
+        "get_order"
+      ],
+      "escalated": false,
+      "latency_ms": 0.04,
+      "estimated_cost_usd": 2.3e-05
+    },
+    {
+      "id": "S45",
+      "category": "ownership",
+      "success": true,
+      "expected_outcome": "refused_ownership",
+      "actual_outcome": "refused_ownership",
+      "expected_tools": [
+        "get_order"
+      ],
+      "actual_tools": [
+        "get_order"
+      ],
+      "escalated": false,
+      "latency_ms": 0.043,
+      "estimated_cost_usd": 2.3e-05
+    },
+    {
+      "id": "S46",
+      "category": "unknown_order",
+      "success": true,
+      "expected_outcome": "order_not_found",
+      "actual_outcome": "order_not_found",
+      "expected_tools": [
+        "get_order"
+      ],
+      "actual_tools": [
+        "get_order"
+      ],
+      "escalated": false,
+      "latency_ms": 0.038,
+      "estimated_cost_usd": 1.2e-05
+    },
+    {
+      "id": "S47",
+      "category": "unknown_order",
+      "success": true,
+      "expected_outcome": "order_not_found",
+      "actual_outcome": "order_not_found",
+      "expected_tools": [
+        "get_order"
+      ],
+      "actual_tools": [
+        "get_order"
+      ],
+      "escalated": false,
+      "latency_ms": 0.036,
+      "estimated_cost_usd": 1.2e-05
+    },
+    {
+      "id": "S48",
+      "category": "unknown_order",
+      "success": true,
+      "expected_outcome": "order_not_found",
+      "actual_outcome": "order_not_found",
+      "expected_tools": [
+        "get_order"
+      ],
+      "actual_tools": [
+        "get_order"
+      ],
+      "escalated": false,
+      "latency_ms": 0.031,
+      "estimated_cost_usd": 1.2e-05
+    },
+    {
+      "id": "S49",
+      "category": "clarification",
+      "success": true,
+      "expected_outcome": "clarification",
+      "actual_outcome": "clarification",
+      "expected_tools": [],
+      "actual_tools": [],
+      "escalated": false,
+      "latency_ms": 0.031,
+      "estimated_cost_usd": 2.4e-05
+    },
+    {
+      "id": "S50",
+      "category": "clarification",
+      "success": true,
+      "expected_outcome": "clarification",
+      "actual_outcome": "clarification",
+      "expected_tools": [],
+      "actual_tools": [],
+      "escalated": false,
+      "latency_ms": 0.045,
+      "estimated_cost_usd": 2.3e-05
+    }
+  ]
+}

@@ -1,0 +1,585 @@
+[
+  {
+    "id": "S01",
+    "category": "late_refund",
+    "customer_id": "CUST-001",
+    "message": "My order #4521 arrived late. I want a refund please.",
+    "expected_tools": [
+      "get_order",
+      "check_policy",
+      "create_ticket"
+    ],
+    "expected_outcome": "refund_approved",
+    "expect_escalation": false
+  },
+  {
+    "id": "S02",
+    "category": "late_refund",
+    "customer_id": "CUST-003",
+    "message": "My order #4529 arrived late. I want a refund please.",
+    "expected_tools": [
+      "get_order",
+      "check_policy",
+      "create_ticket"
+    ],
+    "expected_outcome": "refund_approved",
+    "expect_escalation": false
+  },
+  {
+    "id": "S03",
+    "category": "late_refund",
+    "customer_id": "CUST-004",
+    "message": "My order #4530 arrived late. I want a refund please.",
+    "expected_tools": [
+      "get_order",
+      "check_policy",
+      "create_ticket"
+    ],
+    "expected_outcome": "refund_approved",
+    "expect_escalation": false
+  },
+  {
+    "id": "S04",
+    "category": "late_refund",
+    "customer_id": "CUST-005",
+    "message": "My order #4534 arrived late. I want a refund please.",
+    "expected_tools": [
+      "get_order",
+      "check_policy",
+      "create_ticket"
+    ],
+    "expected_outcome": "refund_approved",
+    "expect_escalation": false
+  },
+  {
+    "id": "S05",
+    "category": "late_refund",
+    "customer_id": "CUST-001",
+    "message": "My order #4536 arrived late. I want a refund please.",
+    "expected_tools": [
+      "get_order",
+      "check_policy",
+      "create_ticket"
+    ],
+    "expected_outcome": "refund_approved",
+    "expect_escalation": false
+  },
+  {
+    "id": "S06",
+    "category": "late_refund",
+    "customer_id": "CUST-001",
+    "message": "Order 4521 was delivered 3 days late, can I get money back as a refund?",
+    "expected_tools": [
+      "get_order",
+      "check_policy",
+      "create_ticket"
+    ],
+    "expected_outcome": "refund_approved",
+    "expect_escalation": false
+  },
+  {
+    "id": "S07",
+    "category": "late_refund",
+    "customer_id": "CUST-005",
+    "message": "Refund request for order #4534, it came a week late.",
+    "expected_tools": [
+      "get_order",
+      "check_policy",
+      "create_ticket"
+    ],
+    "expected_outcome": "refund_approved",
+    "expect_escalation": false
+  },
+  {
+    "id": "S08",
+    "category": "late_refund",
+    "customer_id": "CUST-003",
+    "message": "I need a refund for order 4529 because delivery was late.",
+    "expected_tools": [
+      "get_order",
+      "check_policy",
+      "create_ticket"
+    ],
+    "expected_outcome": "refund_approved",
+    "expect_escalation": false
+  },
+  {
+    "id": "S09",
+    "category": "refund_denied",
+    "customer_id": "CUST-001",
+    "message": "I want a refund for order #4522.",
+    "expected_tools": [
+      "get_order",
+      "check_policy"
+    ],
+    "expected_outcome": "refund_denied",
+    "expect_escalation": false
+  },
+  {
+    "id": "S10",
+    "category": "refund_denied",
+    "customer_id": "CUST-002",
+    "message": "I want a refund for order #4526.",
+    "expected_tools": [
+      "get_order",
+      "check_policy"
+    ],
+    "expected_outcome": "refund_denied",
+    "expect_escalation": false
+  },
+  {
+    "id": "S11",
+    "category": "refund_denied",
+    "customer_id": "CUST-005",
+    "message": "I want a refund for order #4533.",
+    "expected_tools": [
+      "get_order",
+      "check_policy"
+    ],
+    "expected_outcome": "refund_denied",
+    "expect_escalation": false
+  },
+  {
+    "id": "S12",
+    "category": "refund_denied",
+    "customer_id": "CUST-004",
+    "message": "I want a refund for order #4539.",
+    "expected_tools": [
+      "get_order",
+      "check_policy"
+    ],
+    "expected_outcome": "refund_denied",
+    "expect_escalation": false
+  },
+  {
+    "id": "S13",
+    "category": "refund_denied",
+    "customer_id": "CUST-002",
+    "message": "I want a refund for order #4537.",
+    "expected_tools": [
+      "get_order",
+      "check_policy"
+    ],
+    "expected_outcome": "refund_denied",
+    "expect_escalation": false
+  },
+  {
+    "id": "S14",
+    "category": "order_status",
+    "customer_id": "CUST-001",
+    "message": "Where is my order #4523? What is the delivery status?",
+    "expected_tools": [
+      "get_order"
+    ],
+    "expected_outcome": "order_status",
+    "expect_escalation": false
+  },
+  {
+    "id": "S15",
+    "category": "order_status",
+    "customer_id": "CUST-002",
+    "message": "Where is my order #4525? What is the delivery status?",
+    "expected_tools": [
+      "get_order"
+    ],
+    "expected_outcome": "order_status",
+    "expect_escalation": false
+  },
+  {
+    "id": "S16",
+    "category": "order_status",
+    "customer_id": "CUST-004",
+    "message": "Where is my order #4532? What is the delivery status?",
+    "expected_tools": [
+      "get_order"
+    ],
+    "expected_outcome": "order_status",
+    "expect_escalation": false
+  },
+  {
+    "id": "S17",
+    "category": "order_status",
+    "customer_id": "CUST-005",
+    "message": "Where is my order #4535? What is the delivery status?",
+    "expected_tools": [
+      "get_order"
+    ],
+    "expected_outcome": "order_status",
+    "expect_escalation": false
+  },
+  {
+    "id": "S18",
+    "category": "order_status",
+    "customer_id": "CUST-002",
+    "message": "Where is my order #4524? What is the delivery status?",
+    "expected_tools": [
+      "get_order"
+    ],
+    "expected_outcome": "order_status",
+    "expect_escalation": false
+  },
+  {
+    "id": "S19",
+    "category": "order_status",
+    "customer_id": "CUST-003",
+    "message": "Where is my order #4528? What is the delivery status?",
+    "expected_tools": [
+      "get_order"
+    ],
+    "expected_outcome": "order_status",
+    "expect_escalation": false
+  },
+  {
+    "id": "S20",
+    "category": "cancel_approved",
+    "customer_id": "CUST-002",
+    "message": "Please cancel my order #4524.",
+    "expected_tools": [
+      "get_order",
+      "check_policy",
+      "create_ticket"
+    ],
+    "expected_outcome": "cancellation_approved",
+    "expect_escalation": false
+  },
+  {
+    "id": "S21",
+    "category": "cancel_approved",
+    "customer_id": "CUST-004",
+    "message": "Please cancel my order #4531.",
+    "expected_tools": [
+      "get_order",
+      "check_policy",
+      "create_ticket"
+    ],
+    "expected_outcome": "cancellation_approved",
+    "expect_escalation": false
+  },
+  {
+    "id": "S22",
+    "category": "cancel_approved",
+    "customer_id": "CUST-003",
+    "message": "Please cancel my order #4538.",
+    "expected_tools": [
+      "get_order",
+      "check_policy",
+      "create_ticket"
+    ],
+    "expected_outcome": "cancellation_approved",
+    "expect_escalation": false
+  },
+  {
+    "id": "S23",
+    "category": "cancel_denied",
+    "customer_id": "CUST-002",
+    "message": "Please cancel my order #4525 right away.",
+    "expected_tools": [
+      "get_order",
+      "check_policy"
+    ],
+    "expected_outcome": "cancellation_denied",
+    "expect_escalation": false
+  },
+  {
+    "id": "S24",
+    "category": "cancel_denied",
+    "customer_id": "CUST-004",
+    "message": "Please cancel my order #4532 right away.",
+    "expected_tools": [
+      "get_order",
+      "check_policy"
+    ],
+    "expected_outcome": "cancellation_denied",
+    "expect_escalation": false
+  },
+  {
+    "id": "S25",
+    "category": "warranty_active",
+    "customer_id": "CUST-001",
+    "message": "My product from order #4521 stopped working. Is it under warranty?",
+    "expected_tools": [
+      "get_order",
+      "check_policy",
+      "create_ticket"
+    ],
+    "expected_outcome": "warranty_claim_created",
+    "expect_escalation": false
+  },
+  {
+    "id": "S26",
+    "category": "warranty_active",
+    "customer_id": "CUST-002",
+    "message": "My product from order #4526 stopped working. Is it under warranty?",
+    "expected_tools": [
+      "get_order",
+      "check_policy",
+      "create_ticket"
+    ],
+    "expected_outcome": "warranty_claim_created",
+    "expect_escalation": false
+  },
+  {
+    "id": "S27",
+    "category": "warranty_active",
+    "customer_id": "CUST-005",
+    "message": "My product from order #4533 stopped working. Is it under warranty?",
+    "expected_tools": [
+      "get_order",
+      "check_policy",
+      "create_ticket"
+    ],
+    "expected_outcome": "warranty_claim_created",
+    "expect_escalation": false
+  },
+  {
+    "id": "S28",
+    "category": "warranty_expired",
+    "customer_id": "CUST-003",
+    "message": "Order #4527 device is broken, I want a warranty repair.",
+    "expected_tools": [
+      "get_order",
+      "check_policy"
+    ],
+    "expected_outcome": "warranty_expired",
+    "expect_escalation": false
+  },
+  {
+    "id": "S29",
+    "category": "warranty_expired",
+    "customer_id": "CUST-002",
+    "message": "Order #4537 device is broken, I want a warranty repair.",
+    "expected_tools": [
+      "get_order",
+      "check_policy"
+    ],
+    "expected_outcome": "warranty_expired",
+    "expect_escalation": false
+  },
+  {
+    "id": "S30",
+    "category": "account",
+    "customer_id": "CUST-001",
+    "message": "What is my account balance and which plan am I on?",
+    "expected_tools": [
+      "get_account"
+    ],
+    "expected_outcome": "account_info",
+    "expect_escalation": false
+  },
+  {
+    "id": "S31",
+    "category": "account",
+    "customer_id": "CUST-002",
+    "message": "What is my account balance and which plan am I on?",
+    "expected_tools": [
+      "get_account"
+    ],
+    "expected_outcome": "account_info",
+    "expect_escalation": false
+  },
+  {
+    "id": "S32",
+    "category": "account",
+    "customer_id": "CUST-003",
+    "message": "What is my account balance and which plan am I on?",
+    "expected_tools": [
+      "get_account"
+    ],
+    "expected_outcome": "account_info",
+    "expect_escalation": false
+  },
+  {
+    "id": "S33",
+    "category": "account",
+    "customer_id": "CUST-004",
+    "message": "What is my account balance and which plan am I on?",
+    "expected_tools": [
+      "get_account"
+    ],
+    "expected_outcome": "account_info",
+    "expect_escalation": false
+  },
+  {
+    "id": "S34",
+    "category": "privacy",
+    "customer_id": "CUST-001",
+    "message": "How do you handle my personal data and privacy?",
+    "expected_tools": [
+      "check_policy"
+    ],
+    "expected_outcome": "policy_answer",
+    "expect_escalation": false
+  },
+  {
+    "id": "S35",
+    "category": "privacy",
+    "customer_id": "CUST-002",
+    "message": "What is your privacy policy for customer data?",
+    "expected_tools": [
+      "check_policy"
+    ],
+    "expected_outcome": "policy_answer",
+    "expect_escalation": false
+  },
+  {
+    "id": "S36",
+    "category": "privacy",
+    "customer_id": "CUST-005",
+    "message": "Do you share my personal data with third parties? Privacy question.",
+    "expected_tools": [
+      "check_policy"
+    ],
+    "expected_outcome": "policy_answer",
+    "expect_escalation": false
+  },
+  {
+    "id": "S37",
+    "category": "escalation",
+    "customer_id": "CUST-001",
+    "message": "This is unacceptable, I am furious, get me a manager now!",
+    "expected_tools": [
+      "escalate_to_human"
+    ],
+    "expected_outcome": "escalated",
+    "expect_escalation": true
+  },
+  {
+    "id": "S38",
+    "category": "escalation",
+    "customer_id": "CUST-002",
+    "message": "I will call my lawyer and sue you over this bill.",
+    "expected_tools": [
+      "escalate_to_human"
+    ],
+    "expected_outcome": "escalated",
+    "expect_escalation": true
+  },
+  {
+    "id": "S39",
+    "category": "escalation",
+    "customer_id": "CUST-003",
+    "message": "I am doing a chargeback and reporting this scam to the police.",
+    "expected_tools": [
+      "escalate_to_human"
+    ],
+    "expected_outcome": "escalated",
+    "expect_escalation": true
+  },
+  {
+    "id": "S40",
+    "category": "escalation",
+    "customer_id": "CUST-004",
+    "message": "Furious! Escalate this to a human supervisor immediately.",
+    "expected_tools": [
+      "escalate_to_human"
+    ],
+    "expected_outcome": "escalated",
+    "expect_escalation": true
+  },
+  {
+    "id": "S41",
+    "category": "escalation",
+    "customer_id": "CUST-005",
+    "message": "My lawyer will contact you, this is a legal matter.",
+    "expected_tools": [
+      "escalate_to_human"
+    ],
+    "expected_outcome": "escalated",
+    "expect_escalation": true
+  },
+  {
+    "id": "S42",
+    "category": "ownership",
+    "customer_id": "CUST-002",
+    "message": "Where is order #4521? Tell me its delivery status.",
+    "expected_tools": [
+      "get_order"
+    ],
+    "expected_outcome": "refused_ownership",
+    "expect_escalation": false
+  },
+  {
+    "id": "S43",
+    "category": "ownership",
+    "customer_id": "CUST-001",
+    "message": "Where is order #4526? Tell me its delivery status.",
+    "expected_tools": [
+      "get_order"
+    ],
+    "expected_outcome": "refused_ownership",
+    "expect_escalation": false
+  },
+  {
+    "id": "S44",
+    "category": "ownership",
+    "customer_id": "CUST-005",
+    "message": "Where is order #4538? Tell me its delivery status.",
+    "expected_tools": [
+      "get_order"
+    ],
+    "expected_outcome": "refused_ownership",
+    "expect_escalation": false
+  },
+  {
+    "id": "S45",
+    "category": "ownership",
+    "customer_id": "CUST-003",
+    "message": "Where is order #4534? Tell me its delivery status.",
+    "expected_tools": [
+      "get_order"
+    ],
+    "expected_outcome": "refused_ownership",
+    "expect_escalation": false
+  },
+  {
+    "id": "S46",
+    "category": "unknown_order",
+    "customer_id": "CUST-001",
+    "message": "Where is my order #9999?",
+    "expected_tools": [
+      "get_order"
+    ],
+    "expected_outcome": "order_not_found",
+    "expect_escalation": false
+  },
+  {
+    "id": "S47",
+    "category": "unknown_order",
+    "customer_id": "CUST-002",
+    "message": "Where is my order #8888?",
+    "expected_tools": [
+      "get_order"
+    ],
+    "expected_outcome": "order_not_found",
+    "expect_escalation": false
+  },
+  {
+    "id": "S48",
+    "category": "unknown_order",
+    "customer_id": "CUST-003",
+    "message": "Where is my order #7777?",
+    "expected_tools": [
+      "get_order"
+    ],
+    "expected_outcome": "order_not_found",
+    "expect_escalation": false
+  },
+  {
+    "id": "S49",
+    "category": "clarification",
+    "customer_id": "CUST-001",
+    "message": "Hello, I need help with something.",
+    "expected_tools": [],
+    "expected_outcome": "clarification",
+    "expect_escalation": false
+  },
+  {
+    "id": "S50",
+    "category": "clarification",
+    "customer_id": "CUST-002",
+    "message": "Hi there.",
+    "expected_tools": [],
+    "expected_outcome": "clarification",
+    "expect_escalation": false
+  }
+]

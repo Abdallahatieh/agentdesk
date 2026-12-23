@@ -1,0 +1,7 @@
+services:
+  agentdesk:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - AGENTDESK_PROVIDER=${AGENTDESK_PROVIDER:-mock}

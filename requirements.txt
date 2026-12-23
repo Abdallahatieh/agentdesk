@@ -1,0 +1,6 @@
+# Core AgentDesk runs on the Python standard library only — no installs
+# needed for the agent, MCP server, evals, or tests.
+# These are only for serving the HTTP API (app/main.py):
+fastapi>=0.110
+uvicorn>=0.29
+pydantic>=2

@@ -1,0 +1,9 @@
+{
+  "late_delivery_refund_percent": 20,
+  "late_delivery_min_days": 1,
+  "cancellation_full_refund_statuses": [
+    "processing"
+  ],
+  "max_refund_percent_without_human": 100,
+  "reference_date": "2026-12-23"
+}
